@@ -10,7 +10,7 @@ if (-not $isAdmin) {
 
 # Find IIS Express localhost certificate(s) in CurrentUser Personal store
 $certs = Get-ChildItem Cert:\CurrentUser\My |
-	Where-Object { $_.FriendlyName -eq 'IIS Express Development Certificate' -and $_.Subject -match 'CN=localhost' }
+	Where-Object { $_.Subject -match 'CN=localhost' }
 
 if (-not $certs) { exit 0 }
 
